@@ -1,12 +1,7 @@
-# Topologie
+# Topologie Module 7
 
-Le fichier Packet Tracer annoncé `BXJ_3Sites_Architecture.pkt` n'est pas présent dans le dépôt.
+- [Diagramme Draw.io complet](Architecture_Module7_BXJ.drawio) : vue d'ensemble, laboratoire VMware/OPNsense et réseau Cisco multi-sites.
+- La source décrit deux maquettes de formation indépendantes, sans liaison L3 entre elles.
+- Aucun fichier Packet Tracer `.pkt`, aucune configuration IOS et aucune capture de validation ne sont inclus.
 
-```mermaid
-flowchart LR
-  A[Site A - R1-SITE-A] ---|10.0.12.0/30| B[Site B - R2-SITE-B]
-  B ---|10.0.23.0/30| C[Site C - R3-SITE-C]
-  A --- SA[SW-DIST-A / SW-ACC-A]
-  B --- SB[SW-DIST-B / SW-ACC-B]
-  C --- SC[SW-DIST-C / SW-ACC-C]
-```
+Le diagramme est une conception rapportée, pas une preuve de déploiement. Les divergences avec l'ancien plan en chaîne sont consignées dans [l'audit des incohérences](../docs/module7/INCOHERENCES.md).

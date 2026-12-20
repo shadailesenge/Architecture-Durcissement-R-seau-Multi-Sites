@@ -1,4 +1,6 @@
-# Matrice de preuves réseau
+# Matrice de preuves — architecture publiée avant Module 7
+
+> Cette matrice concerne l'ancien modèle en chaîne `10.0.12.0/30` / `10.0.23.0/30`. Elle ne valide pas le nouveau schéma Module 7. Voir [le plan de recette Module 7](module7/PLAN-DE-RECETTE.md).
 
 | Contrôle | Action / commande | Résultat attendu | Preuve attendue | Statut réel |
 |---|---|---|---|---|

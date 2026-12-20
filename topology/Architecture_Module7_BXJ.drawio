@@ -1,0 +1,273 @@
+<?xml version="1.0" encoding="utf-8"?>
+<mxfile host="app.diagrams.net" modified="2026-12-20T23:04:39.979Z" agent="OpenAI" version="24.7.17" type="device">
+  <diagram name="01 - Vue d-ensemble" id="module7-overview">
+    <mxGraphModel gridSize="10" page="1" fold="1" guides="1" shadow="0" grid="1" dx="1600" dy="1100" connect="1" math="0" pageWidth="1600" arrows="1" tooltips="1" pageHeight="1100" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="o-title" value="&lt;b&gt;BXJ TECHNOLOGIES&lt;/b&gt; — Architecture réseau du Module 7" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#102A43;fontSize=28;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="25" width="1510" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="o-sub" value="Deux maquettes de formation indépendantes : segmentation pare-feu VMware pour la Partie 1, réseau multi-sites Cisco Packet Tracer pour la Partie 2." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="48" y="82" width="1500" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="140" width="735" height="755" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p2bg" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="825" y="140" width="735" height="755" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1head" value="PARTIE 1  — PARE-FEU et SERVICES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="60" y="155" width="695" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p2head" value="PARTIE 2  — RÉSEAU CISCO MULTI-SITES" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="845" y="155" width="695" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1internet" value="&lt;b&gt;INTERNET&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="300" y="220" width="170" height="56" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1nat" value="&lt;b&gt;VMware NAT&lt;/b&gt;&lt;br&gt;VMnet8 • WAN" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="300" y="300" width="170" height="60" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1fw" value="&lt;b&gt;OPNsense&lt;/b&gt;&lt;br&gt;pare-feu, routage, NAT" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE6E4;strokeColor=#C6534C;fontColor=#722D29;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="285" y="395" width="200" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1srv" value="&lt;b&gt;Réseau SERVEURS&lt;/b&gt;&lt;br&gt;VMnet2 • 192.168.100.0/24&lt;br&gt;AD/DNS .10 • Linux .11&lt;br&gt;Passerelle .1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="80" y="540" width="290" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1cli" value="&lt;b&gt;Réseau CLIENTS&lt;/b&gt;&lt;br&gt;VMnet3 • 192.168.150.0/24&lt;br&gt;Windows client par DHCP&lt;br&gt;Passerelle .1 • DNS AD 192.168.100.10" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0C7;strokeColor=#D69A25;fontColor=#664400;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="435" y="540" width="290" height="142" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1note" value="&lt;b&gt;Décision de conception&lt;/b&gt;&lt;br&gt;VMnet2 et VMnet3 isolent les deux segments dans Workstation. Ils ne transportent pas de tags 802.1Q; documenter l-écart si le sujet exige de vrais VLAN." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="80" y="725" width="645" height="112" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1e1" value="sortie amont" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F6F98;strokeWidth=2;endArrow=block;endFill=1;fontColor=#243B53;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o-p1internet" target="o-p1nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1e2" value="WAN DHCP" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F6F98;strokeWidth=2;endArrow=block;endFill=1;fontColor=#243B53;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o-p1nat" target="o-p1fw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1e3" value="interface .100.1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o-p1fw" target="o-p1srv">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-p1e4" value="interface .150.1" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="o-p1fw" target="o-p1cli">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteA" value="&lt;b&gt;SITE A&lt;/b&gt;&lt;br&gt;10.1.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="890" y="265" width="175" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteB" value="&lt;b&gt;SITE B&lt;/b&gt;&lt;br&gt;10.2.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1320" y="265" width="175" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteC" value="&lt;b&gt;SITE C&lt;/b&gt;&lt;br&gt;10.3.0.0/16" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1105" y="535" width="175" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="o-serAB" value="Série A–B • 172.16.0.0/30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="o-siteA" target="o-siteB">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-serBC" value="Série B–C • 172.16.0.4/30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="o-siteB" target="o-siteC">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-serCA" value="Série C–A • 172.16.0.8/30" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="o-siteC" target="o-siteA">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteDescA" value="Routeur • 2 switches&lt;br&gt;VLAN 10 / 20 / 30 / 40&lt;br&gt;Trunks natifs 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="865" y="365" width="225" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteDescB" value="Routeur • 2 switches&lt;br&gt;VLAN 10 / 20 / 30 / 40&lt;br&gt;Trunks natifs 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1295" y="365" width="225" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="o-siteDescC" value="Routeur • 2 switches&lt;br&gt;VLAN 10 / 20 / 30 / 40&lt;br&gt;Trunks natifs 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="635" width="225" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="o-vlanNote" value="&lt;b&gt;Services et contrôle&lt;/b&gt;&lt;br&gt;PC/Admin • Caméra • Imprimante • TFTP&lt;br&gt;Router-on-a-stick • routes statiques&lt;br&gt;ACL impression • SSH admins • TFTP" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0C7;strokeColor=#D69A25;fontColor=#664400;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="865" y="775" width="655" height="72" as="geometry" />
+        </mxCell>
+        <mxCell id="o-footer" value="Les deux parties sont remises comme maquettes distinctes : aucun lien L3 n-est prévu entre le laboratoire VMware et Packet Tracer." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="930" width="1505" height="40" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="02 - Partie 1 VMware OPNsense" id="module7-part1-vmware">
+    <mxGraphModel gridSize="10" page="1" fold="1" guides="1" shadow="0" grid="1" dx="1600" dy="1100" connect="1" math="0" pageWidth="1600" arrows="1" tooltips="1" pageHeight="1100" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p1-title" value="&lt;b&gt;PARTIE 1&lt;/b&gt; — Segmentation VMware Workstation et OPNsense" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#102A43;fontSize=28;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="25" width="1510" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-sub" value="Frontière WAN/LAN, services de domaine et règles de flux pour le lab BXJ. Les VLAN d-origine sont représentés par des VMnet isolés dans cette variante Workstation." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="48" y="82" width="1500" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p1-edge" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="40" y="145" width="1520" height="770" as="geometry" />
+        </mxCell>
+        <mxCell id="p1wanTitle" value="ZONE AMONT — HÔTE / INTERNET" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="70" y="165" width="1460" height="42" as="geometry" />
+        </mxCell>
+        <mxCell id="p1internet" value="&lt;b&gt;Internet&lt;/b&gt;&lt;br&gt;Accès via l-hôte" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="95" y="250" width="175" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p1vmnet8" value="&lt;b&gt;VMnet8&lt;/b&gt;&lt;br&gt;NAT VMware&lt;br&gt;DHCP amont" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="355" y="245" width="185" height="80" as="geometry" />
+        </mxCell>
+        <mxCell id="p1fw" value="&lt;b&gt;OPNsense FW-BXJ&lt;/b&gt;&lt;br&gt;WAN = DHCP • NAT sortant&lt;br&gt;Règles stateful / journalisation" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FCE6E4;strokeColor=#C6534C;fontColor=#722D29;fontSize=15;fontStyle=1;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="690" y="225" width="230" height="120" as="geometry" />
+        </mxCell>
+        <mxCell id="p1net2" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E9F6F4;strokeColor=#66B6AD;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="75" y="440" width="690" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p1net3" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF7E8;strokeColor=#E4B24E;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="835" y="440" width="690" height="400" as="geometry" />
+        </mxCell>
+        <mxCell id="p1net2head" value="&lt;b&gt;SERVERS&lt;/b&gt; • VMnet2 Host‑Only&lt;br&gt;192.168.100.0/24 • GW 192.168.100.1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="95" y="455" width="650" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p1net3head" value="&lt;b&gt;CLIENTS&lt;/b&gt; • VMnet3 Host‑Only&lt;br&gt;192.168.150.0/24 • GW 192.168.150.1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0C7;strokeColor=#D69A25;fontColor=#664400;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="855" y="455" width="650" height="70" as="geometry" />
+        </mxCell>
+        <mxCell id="p1dc" value="&lt;b&gt;SRV-AD01&lt;/b&gt;&lt;br&gt;192.168.100.10/24&lt;br&gt;AD DS + DNS&lt;br&gt;Domaine &lt;b&gt;bxj.lab&lt;/b&gt; • NetBIOS BXJ" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="105" y="565" width="285" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1linux" value="&lt;b&gt;SRV-LINUX&lt;/b&gt;&lt;br&gt;192.168.100.11/24&lt;br&gt;SSH • partition persistante /Partsec&lt;br&gt;SMB 445 interdit depuis CLIENTS" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="435" y="565" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1serverflow" value="DNS du DC → redirecteur OPNsense&lt;br&gt;Sorties Internet selon règles&lt;br&gt;DHCP OPNsense : .100.50–.200 si utilisé" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontColor=#243B53;fontSize=14;whiteSpace=wrap;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="110" y="730" width="625" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="p1client" value="&lt;b&gt;CLIENT-01&lt;/b&gt;&lt;br&gt;DHCP 192.168.150.40–.200&lt;br&gt;DNS = 192.168.100.10&lt;br&gt;Joint au domaine bxj.lab" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="880" y="565" width="275" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1policy" value="&lt;b&gt;Flux autorisés à démontrer&lt;/b&gt;&lt;br&gt;DNS / Kerberos / LDAP / SYSVOL vers le DC&lt;br&gt;RDP vers DC • SSH vers Linux&lt;br&gt;Internet témoin avant filtrage Facebook/X" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0C7;strokeColor=#D69A25;fontColor=#664400;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="565" width="300" height="130" as="geometry" />
+        </mxCell>
+        <mxCell id="p1clientflow" value="DHCP OPNsense • DNS AD&lt;br&gt;Règles d-accès minimales vers serveurs&lt;br&gt;Refus journalisé des flux non requis" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontColor=#243B53;fontSize=14;whiteSpace=wrap;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="880" y="730" width="610" height="82" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e1" value="amont NAT" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F6F98;strokeWidth=2;endArrow=block;endFill=1;fontColor=#243B53;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1internet" target="p1vmnet8">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e2" value="vNIC WAN" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#3F6F98;strokeWidth=2;endArrow=block;endFill=1;fontColor=#243B53;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1vmnet8" target="p1fw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e3" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1fw" target="p1dc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e4" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1fw" target="p1linux">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1e5" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p1fw" target="p1client">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p1legend" value="&lt;b&gt;Note d-architecture&lt;/b&gt; : VMnet2/VMnet3 créent deux domaines L2 séparés; cette maquette n-émet pas de tags 802.1Q. Si la consigne impose des VLAN tagués, cette méthode Workstation doit être validée par le formateur." style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="60" y="865" width="1480" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p1foot" value="Adresses et domaine repris du cahier des charges Module 7; existence de bxj.lab à confirmer dans l-environnement." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="60" y="945" width="1480" height="30" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+  <diagram name="03 - Partie 2 Cisco trois sites" id="module7-part2-cisco">
+    <mxGraphModel gridSize="10" page="1" fold="1" guides="1" shadow="0" grid="1" dx="1600" dy="1100" connect="1" math="0" pageWidth="1600" arrows="1" tooltips="1" pageHeight="1100" pageScale="1">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="p2-title" value="&lt;b&gt;PARTIE 2&lt;/b&gt; — Cisco Packet Tracer : réseau multi-sites" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#102A43;fontSize=28;fontStyle=1;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="45" y="25" width="1510" height="55" as="geometry" />
+        </mxCell>
+        <mxCell id="p2-sub" value="Triangle série A–B–C • router-on-a-stick • VLAN par site • routes statiques • ACL et administration sécurisée" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="48" y="82" width="1500" height="34" as="geometry" />
+        </mxCell>
+        <mxCell id="p2a" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="35" y="150" width="470" height="455" as="geometry" />
+        </mxCell>
+        <mxCell id="p2b" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1095" y="150" width="470" height="455" as="geometry" />
+        </mxCell>
+        <mxCell id="p2c" value="" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F4F7FB;strokeColor=#C7D2E0;strokeWidth=2;arcSize=10;" vertex="1" parent="1">
+          <mxGeometry x="565" y="635" width="470" height="420" as="geometry" />
+        </mxCell>
+        <mxCell id="p2aHead" value="&lt;b&gt;SITE A&lt;/b&gt; • N = 1" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="55" y="165" width="430" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2bHead" value="&lt;b&gt;SITE B&lt;/b&gt; • N = 2" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="165" width="430" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2cHead" value="&lt;b&gt;SITE C&lt;/b&gt; • N = 3" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#12365A;strokeColor=#0B2744;fontColor=#FFFFFF;fontSize=17;fontStyle=1;align=center;verticalAlign=middle;spacing=8;" vertex="1" parent="1">
+          <mxGeometry x="585" y="650" width="430" height="40" as="geometry" />
+        </mxCell>
+        <mxCell id="p2ra" value="&lt;b&gt;R-SITEA&lt;/b&gt;&lt;br&gt;G0/0 • sous-interfaces .10/.20/.30/.40" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="180" y="225" width="180" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2rb" value="&lt;b&gt;R-SITEB&lt;/b&gt;&lt;br&gt;G0/0 • sous-interfaces .10/.20/.30/.40" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1240" y="225" width="180" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2rc" value="&lt;b&gt;R-SITEC&lt;/b&gt;&lt;br&gt;G0/0 • sous-interfaces .10/.20/.30/.40" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCEAF7;strokeColor=#4A7FA8;fontColor=#173A5E;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="710" y="710" width="180" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2asw1" value="&lt;b&gt;SW-DIST-A&lt;/b&gt; • L3 utilisé en L2&lt;br&gt;Trunk 802.1Q • VLAN natif 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="150" y="340" width="240" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p2bsw1" value="&lt;b&gt;SW-DIST-B&lt;/b&gt; • L3 utilisé en L2&lt;br&gt;Trunk 802.1Q • VLAN natif 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="340" width="240" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p2csw1" value="&lt;b&gt;SW-DIST-C&lt;/b&gt; • L3 utilisé en L2&lt;br&gt;Trunk 802.1Q • VLAN natif 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DDF2EF;strokeColor=#3D9B91;fontColor=#184A46;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="680" y="820" width="240" height="68" as="geometry" />
+        </mxCell>
+        <mxCell id="p2asw2" value="&lt;b&gt;SW-ACCESS-A&lt;/b&gt; • 2960&lt;br&gt;Ports inutilisés arrêtés → VLAN 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="150" y="435" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p2bsw2" value="&lt;b&gt;SW-ACCESS-B&lt;/b&gt; • 2960&lt;br&gt;Ports inutilisés arrêtés → VLAN 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="1210" y="435" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p2csw2" value="&lt;b&gt;SW-ACCESS-C&lt;/b&gt; • 2960&lt;br&gt;Ports inutilisés arrêtés → VLAN 999" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EEE8F7;strokeColor=#8064A2;fontColor=#41325A;fontSize=14;align=center;verticalAlign=middle;spacing=6;" vertex="1" parent="1">
+          <mxGeometry x="680" y="915" width="240" height="58" as="geometry" />
+        </mxCell>
+        <mxCell id="p2eaa" value="Trunk G0/0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2ra" target="p2asw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2eab" value="trunk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2asw1" target="p2asw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2ebb" value="Trunk G0/0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2rb" target="p2bsw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2ebc" value="trunk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2bsw1" target="p2bsw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2ecc" value="Trunk G0/0" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2rc" target="p2csw1">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2ecd" value="trunk" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#24877E;strokeWidth=2;endArrow=block;endFill=1;fontColor=#155E56;fontSize=12;labelBackgroundColor=#FFFFFF;" edge="1" parent="1" source="p2csw1" target="p2csw2">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2serab" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="p2ra" target="p2rb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2serbc" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="p2rb" target="p2rc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2serca" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=1;orthogonalLoop=1;jettySize=auto;html=1;strokeColor=#B7791F;strokeWidth=2;dashed=1;endArrow=none;fontColor=#664400;fontSize=12;labelBackgroundColor=#FFF8E8;" edge="1" parent="1" source="p2rc" target="p2ra">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="p2aVlans" value="&lt;b&gt;VLAN et sous-réseaux A&lt;/b&gt;&lt;br&gt;10 PC/Admin — 10.1.10.0/24 • GW .1&lt;br&gt;20 Caméra — 10.1.20.0/24 • GW .1&lt;br&gt;30 Imprimante — 10.1.30.0/24 • GW .1&lt;br&gt;40 Serveur/TFTP et gestion — 10.1.40.0/24 • GW .1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontColor=#243B53;fontSize=14;whiteSpace=wrap;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="55" y="510" width="430" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2bVlans" value="&lt;b&gt;VLAN et sous-réseaux B&lt;/b&gt;&lt;br&gt;10 PC/Admin — 10.2.10.0/24 • GW .1&lt;br&gt;20 Caméra — 10.2.20.0/24 • GW .1&lt;br&gt;30 Imprimante — 10.2.30.0/24 • GW .1&lt;br&gt;40 Serveur/TFTP et gestion — 10.2.40.0/24 • GW .1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontColor=#243B53;fontSize=14;whiteSpace=wrap;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="1115" y="510" width="430" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="p2cVlans" value="&lt;b&gt;VLAN et sous-réseaux C&lt;/b&gt;&lt;br&gt;10 PC/Admin — 10.3.10.0/24 • GW .1&lt;br&gt;20 Caméra — 10.3.20.0/24 • GW .1&lt;br&gt;30 Imprimante — 10.3.30.0/24 • GW .1&lt;br&gt;40 Serveur/TFTP et gestion — 10.3.40.0/24 • GW .1" style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=top;fontColor=#243B53;fontSize=14;whiteSpace=wrap;spacing=4;" vertex="1" parent="1">
+          <mxGeometry x="585" y="995" width="430" height="52" as="geometry" />
+        </mxCell>
+        <mxCell id="p2security" value="&lt;b&gt;Liaisons série /30&lt;/b&gt;&lt;br&gt;A–B : 172.16.0.0/30 (A .1, B .2)&lt;br&gt;B–C : 172.16.0.4/30 (B .5, C .6)&lt;br&gt;A–C : 172.16.0.8/30 (A .9, C .10)&lt;br&gt;&lt;br&gt;&lt;b&gt;Contrôles communs&lt;/b&gt;&lt;br&gt;8 routes statiques/routeur • DHCP/VLAN&lt;br&gt;Impression locale oui, inter-sites non&lt;br&gt;SSH réservé aux admins; Telnet refusé&lt;br&gt;TFTP de sauvegarde • VLAN 999 natif/parking" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF0C7;strokeColor=#D69A25;fontColor=#664400;fontSize=15;align=center;verticalAlign=middle;spacing=7;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="700" width="480" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="p2foot" value="Cisco 2901 (ou modèle validé) • switch de distribution + 2960 d-accès par site • câblage/ports adaptés à la version Packet Tracer." style="text;html=1;strokeColor=none;fillColor=none;align=left;verticalAlign=middle;fontColor=#486581;fontSize=15;whiteSpace=wrap;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="950" width="480" height="55" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>

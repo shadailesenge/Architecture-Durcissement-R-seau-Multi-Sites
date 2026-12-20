@@ -1,14 +1,26 @@
-# Politique de sécurité
+# Sécurité et publication
 
-Le dépôt décrit une architecture réseau pédagogique. À ce jour, il ne contient ni fichier Packet Tracer `.pkt`, ni configuration IOS, ni capture d'exécution. Les contrôles techniques détaillés dans le README sont donc des mesures rapportées, non des réglages vérifiés dans des artefacts présents.
+## État des artefacts
 
-## Publication sûre
+Le dépôt décrit deux maquettes de laboratoire, VMware/OPNsense et Cisco Packet Tracer. Il ne contient pas de configuration de pare-feu, d'export IOS, de fichier `.pkt`, de VM, de sauvegarde ou de capture opérationnelle. Les mesures de sécurité du README et du dessin sont des intentions à vérifier, pas des contrôles audités sur un équipement en service.
 
-- Ne publier aucun mot de passe, clé privée, PSK Wi-Fi, jeton, fichier `.env`, sauvegarde ou donnée personnelle.
-- Avant de publier des configurations IOS, remplacer toute valeur sensible par un placeholder non fonctionnel et vérifier l'historique de fichier.
-- Toute maquette Packet Tracer publiée doit être isolée et expurgée des identifiants réels; régénérer les clés et utiliser des secrets uniques avant toute réutilisation.
-- Toute capture doit être authentique, datée et expurgée des données sensibles.
+## Règles de publication
 
-## Mesures à vérifier dans les futurs artefacts
+- Ne publier aucun mot de passe, clé privée, PSK, jeton, fichier `.env`, sauvegarde, données personnelles ou configuration non expurgée.
+- Inspecter les fichiers `.pkt` et exports avant publication : ils peuvent embarquer des identifiants, secrets ou chemins locaux.
+- Régénérer les clés et utiliser des secrets uniques avant toute réutilisation d'une maquette hors du laboratoire.
+- Publier uniquement des captures authentiques, datées et expurgées; ne pas les présenter comme preuves si elles ne sont pas incluses.
+- Garder VMware et Cisco séparés : le diagramme ne prévoit aucun lien L3 entre les deux maquettes.
+- Les adresses utilisées sont des plages privées de laboratoire; vérifier les chevauchements avant un test réel.
 
-SSH au lieu de Telnet, mots de passe `secret`, ACL d'administration, temporisation d'inactivité, VLAN natif dédié, Port Security limité aux ports d'accès et désactivation des ports inutilisés ne sont pas prouvés tant qu'aucune configuration exportée n'est présente.
+## Contrôles à confirmer
+
+### VMware / OPNsense
+
+Confirmer l'affectation WAN/LAN, les règles stateful, la journalisation, les services DNS/DHCP, le blocage de SMB depuis CLIENTS et la politique d'accès d'administration. Aucun export de règles ou résultat de test n'est disponible.
+
+### Cisco
+
+Confirmer les trunks 802.1Q, le VLAN natif/parking 999, l'arrêt des ports inutilisés, le routage statique, les ACL imprimantes et l'accès SSH. Les ports série, règles ACL complètes, mots de passe et configurations ne sont pas fournis.
+
+Ne pas considérer une fonction comme opérationnelle avant vérification dans une maquette isolée et ajout d'une preuve expurgée.
