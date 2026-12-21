@@ -1,0 +1,83 @@
+! ============================================================================
+! SW-DIST-A — Switch Cisco 2960 Distribution (Site A)
+! Projet BXJ Technologies - Module 6
+! ============================================================================
+
+enable
+configure terminal
+
+hostname SW-DIST-A
+no ip domain-lookup
+ip domain-name bxj-tech.local
+service password-encryption
+enable secret <ENABLE_SECRET>
+username adminbxj privilege 15 secret <ADMIN_SECRET>
+
+! --- 1. Création des VLANs ---
+vlan 10
+ name DATA_PC
+vlan 20
+ name SERVERS
+vlan 30
+ name WIFI_AP
+vlan 40
+ name PRINTERS
+vlan 60
+ name CCTV_CAM
+vlan 999
+ name NATIVE_SEC
+exit
+
+! --- 2. Liaisons Trunks 802.1Q (VLAN natif 999) ---
+interface GigabitEthernet0/1
+ description TRUNK vers R1-SITE-A (Gi0/0)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ no shutdown
+ exit
+
+interface GigabitEthernet0/2
+ description TRUNK vers SW-ACC-A (Gi0/1)
+ switchport mode trunk
+ switchport trunk native vlan 999
+ no shutdown
+ exit
+
+! --- 3. Désactivation des ports inutilisés ---
+interface range FastEthernet0/1 - 24
+ shutdown
+ exit
+
+! --- 4. Interface de gestion SVI (VLAN 20) ---
+interface vlan 20
+ description MGMT
+ ip address 192.168.20.2 255.255.255.0
+ no shutdown
+ exit
+ip default-gateway 192.168.20.1
+
+! --- 5. Durcissement SSHv2, Console et ACL VTY ---
+crypto key generate rsa
+2048
+ip ssh version 2
+
+access-list 10 remark ADMIN SSH autorises
+access-list 10 permit host 192.168.10.2
+access-list 10 permit host 172.16.10.2
+access-list 10 deny any
+
+line con 0
+ login local
+ exec-timeout 0 30
+ logging synchronous
+ exit
+
+line vty 0 15
+ login local
+ transport input ssh
+ exec-timeout 0 30
+ access-class 10 in
+ exit
+
+end
+copy running-config startup-config

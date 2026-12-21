@@ -1,26 +1,25 @@
-# Sécurité et publication
+# Sécurité du dépôt — Module 6
 
 ## État des artefacts
 
-Le dépôt décrit deux maquettes de laboratoire, VMware/OPNsense et Cisco Packet Tracer. Il ne contient pas de configuration de pare-feu, d'export IOS, de fichier `.pkt`, de VM, de sauvegarde ou de capture opérationnelle. Les mesures de sécurité du README et du dessin sont des intentions à vérifier, pas des contrôles audités sur un équipement en service.
+Le dépôt contient une maquette Cisco Packet Tracer, 31 captures authentiques, des configurations IOS assainies, des commandes de vérification et un dossier technique Module 6. Les captures montrent une topologie en chaîne `A–B–C` et sont conservées comme preuves de laboratoire.
 
 ## Règles de publication
 
-- Ne publier aucun mot de passe, clé privée, PSK, jeton, fichier `.env`, sauvegarde, données personnelles ou configuration non expurgée.
-- Inspecter les fichiers `.pkt` et exports avant publication : ils peuvent embarquer des identifiants, secrets ou chemins locaux.
-- Régénérer les clés et utiliser des secrets uniques avant toute réutilisation d'une maquette hors du laboratoire.
-- Publier uniquement des captures authentiques, datées et expurgées; ne pas les présenter comme preuves si elles ne sont pas incluses.
-- Garder VMware et Cisco séparés : le diagramme ne prévoit aucun lien L3 entre les deux maquettes.
-- Les adresses utilisées sont des plages privées de laboratoire; vérifier les chevauchements avant un test réel.
+- Ne publier aucun mot de passe, secret `enable`, clé privée, PSK Wi-Fi, fichier `.env`, donnée personnelle ou export réel contenant des identifiants.
+- Les configurations présentes utilisent les placeholders `<ENABLE_SECRET>` et `<ADMIN_SECRET>` à remplacer sur une maquette locale.
+- Ne conserver aucun chemin système ou nom d'utilisateur de machine hôte dans les exports.
+- La maquette `.pkt` doit rester isolée du réseau de production. Tout changement de mot de passe ou de clé doit être réalisé localement.
+- Les captures doivent rester dans leur état expurgé; ne pas publier d'adresse publique ou d'identifiant non nécessaire.
 
-## Contrôles à confirmer
+## Écarts documentés
 
-### VMware / OPNsense
+Le rapport technique conserve les écarts observés au lieu de les présenter comme corrigés:
 
-Confirmer l'affectation WAN/LAN, les règles stateful, la journalisation, les services DNS/DHCP, le blocage de SMB depuis CLIENTS et la politique d'accès d'administration. Aucun export de règles ou résultat de test n'est disponible.
+- `port-security` résiduel sur `Gig0/1` dans certaines captures;
+- sous-interface `Gi0/0.999` encore visible sur R1;
+- DNS du Site C et variante `10.0` versus plan officiel `10.10`;
+- correction de l'ordre des règles ACL sur R2;
+- nomenclature des sauvegardes TFTP à harmoniser en `*-CFG`.
 
-### Cisco
-
-Confirmer les trunks 802.1Q, le VLAN natif/parking 999, l'arrêt des ports inutilisés, le routage statique, les ACL imprimantes et l'accès SSH. Les ports série, règles ACL complètes, mots de passe et configurations ne sont pas fournis.
-
-Ne pas considérer une fonction comme opérationnelle avant vérification dans une maquette isolée et ajout d'une preuve expurgée.
+Ces points doivent être corrigés dans Packet Tracer puis revalidés avant toute revendication « réussi ». Les mesures SSH, VLAN, trunks, Port Security et routage sont à qualifier selon les sorties réelles, pas selon le seul fichier texte.

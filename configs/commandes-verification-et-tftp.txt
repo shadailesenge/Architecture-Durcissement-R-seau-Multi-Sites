@@ -1,0 +1,78 @@
+================================================================================
+COMMANDES DE VÉRIFICATION, TESTS DE RECETTE ET SAUVEGARDE TFTP
+Projet BXJ Technologies — Module 6
+================================================================================
+
+1. VÉRIFICATIONS COUCHE 2 (Sur les 6 switchs : SW-DIST-A/B/C et SW-ACC-A/B/C)
+--------------------------------------------------------------------------------
+show vlan brief
+show interfaces trunk
+show interfaces status
+show port-security
+show port-security interface fa0/1
+show port-security address
+
+! Nettoyage si une interface était en err-disable ou bloquée par sticky :
+configure terminal
+interface <iface>
+ shutdown
+ no shutdown
+end
+clear port-security sticky interface <iface>
+
+2. VÉRIFICATIONS ROUTEURS, DHCP & ROUTAGE WAN (R1-SITE-A, R2-SITE-B, R3-SITE-C)
+--------------------------------------------------------------------------------
+show ip interface brief
+show ip route
+show ip route static
+show ip dhcp binding
+show ip dhcp pool
+show ip access-lists
+
+3. VÉRIFICATIONS DURCISSEMENT & SSH (Sur les 9 équipements)
+--------------------------------------------------------------------------------
+show ip ssh
+show crypto key mypubkey rsa
+show running-config | include password|secret|username
+
+! Test SSH autorisé depuis PC-ADMIN-A (192.168.10.2) ou PC-ADMIN-B (172.16.10.2) :
+ssh -l adminbxj 192.168.20.2
+ssh -l adminbxj 172.16.20.2
+ssh -l adminbxj 10.10.20.2
+
+! Test SSH refusé depuis un PC non autorisé (ex. PC-A1 ou PC-C1) :
+ssh -l adminbxj 192.168.20.2
+
+4. VÉRIFICATIONS TERMINAUX (PCs & Laptops)
+--------------------------------------------------------------------------------
+ipconfig /release
+ipconfig /renew
+ipconfig /all
+
+! Tests ACL Imprimantes :
+ping 192.168.40.10   ! Depuis PC-A1 -> DOIT RÉUSSIR
+ping 192.168.40.10   ! Depuis PC-B1 -> DOIT ÉCHOUER (Destination host unreachable)
+ping 172.16.40.10    ! Depuis PC-A1 -> DOIT ÉCHOUER
+
+! Test connectivité bout en bout A <-> C :
+ping 10.10.20.10     ! Depuis PC-A1 -> DOIT RÉUSSIR (TTL ~ 125)
+ping 192.168.20.10   ! Depuis PC-C1 -> DOIT RÉUSSIR (TTL ~ 125)
+
+5. SAUVEGARDE TFTP (À exécuter EN DERNIER sur les 9 équipements)
+--------------------------------------------------------------------------------
+! Rappel : Services -> TFTP -> On sur SRV-TFTP-A / B / C
+
+! --- Site A (Serveur 192.168.20.10) ---
+copy running-config startup-config
+copy running-config tftp:
+! Host: 192.168.20.10 | Filename: R1-SITE-A-CFG / SW-DIST-A-CFG / SW-ACC-A-CFG
+
+! --- Site B (Serveur 172.16.20.10) ---
+copy running-config startup-config
+copy running-config tftp:
+! Host: 172.16.20.10 | Filename: R2-SITE-B-CFG / SW-DIST-B-CFG / SW-ACC-B-CFG
+
+! --- Site C (Serveur 10.10.20.10) ---
+copy running-config startup-config
+copy running-config tftp:
+! Host: 10.10.20.10 | Filename: R3-SITE-C-CFG / SW-DIST-C-CFG / SW-ACC-C-CFG

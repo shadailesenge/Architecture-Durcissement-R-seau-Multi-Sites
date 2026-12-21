@@ -1,0 +1,62 @@
+! ============================================================================
+! VARIANTE SITE C EN 10.0.x.x (UNIQUEMENT SI TU CONSERVES 10.0.x.x SUR SITE C)
+! Note : Le cahier des charges officiel BXJ Technologies impose 10.10.x.x
+! pour le Site C (voir R3-SITE-C.txt). Ce fichier sert uniquement à rendre
+! le routage inter-sites et les ACLs cohérents si ton Site C reste en 10.0.x.x.
+! ============================================================================
+
+! --- Sur R1-SITE-A ---
+configure terminal
+ip route 10.0.10.0 255.255.255.0 10.0.12.2
+ip route 10.0.20.0 255.255.255.0 10.0.12.2
+ip route 10.0.30.0 255.255.255.0 10.0.12.2
+ip route 10.0.40.0 255.255.255.0 10.0.12.2
+ip route 10.0.60.0 255.255.255.0 10.0.12.2
+ip route 10.0.23.0 255.255.255.252 10.0.12.2
+end
+
+! --- Sur R2-SITE-B ---
+configure terminal
+ip route 10.0.10.0 255.255.255.0 10.0.23.2
+ip route 10.0.20.0 255.255.255.0 10.0.23.2
+ip route 10.0.30.0 255.255.255.0 10.0.23.2
+ip route 10.0.40.0 255.255.255.0 10.0.23.2
+ip route 10.0.60.0 255.255.255.0 10.0.23.2
+no ip access-list extended ACL_PRINT_SITE_B
+ip access-list extended ACL_PRINT_SITE_B
+ permit ip 172.16.0.0 0.0.255.255 172.16.40.0 0.0.0.255
+ deny ip 192.168.0.0 0.0.255.255 172.16.40.0 0.0.0.255
+ deny ip 10.0.0.0 0.0.255.255 172.16.40.0 0.0.0.255
+ permit ip any any
+exit
+interface GigabitEthernet0/0.40
+ ip access-group ACL_PRINT_SITE_B out
+end
+
+! --- Sur R3-SITE-C (si sous-réseaux locaux en 10.0.x.0/24) ---
+configure terminal
+ip dhcp pool VLAN30_WIFI_AP
+ dns-server 10.0.20.10
+ option 150 ip 10.0.20.10
+exit
+ip route 172.16.10.0 255.255.255.0 10.0.23.1
+ip route 172.16.20.0 255.255.255.0 10.0.23.1
+ip route 172.16.30.0 255.255.255.0 10.0.23.1
+ip route 172.16.40.0 255.255.255.0 10.0.23.1
+ip route 172.16.60.0 255.255.255.0 10.0.23.1
+ip route 192.168.10.0 255.255.255.0 10.0.23.1
+ip route 192.168.20.0 255.255.255.0 10.0.23.1
+ip route 192.168.30.0 255.255.255.0 10.0.23.1
+ip route 192.168.40.0 255.255.255.0 10.0.23.1
+ip route 192.168.60.0 255.255.255.0 10.0.23.1
+ip route 10.0.12.0 255.255.255.252 10.0.23.1
+no ip access-list extended ACL_IMPRIMANTE_C
+ip access-list extended ACL_IMPRIMANTE_C
+ permit ip 10.0.0.0 0.0.255.255 10.0.40.0 0.0.0.255
+ deny ip 192.168.0.0 0.0.255.255 10.0.40.0 0.0.0.255
+ deny ip 172.16.0.0 0.0.255.255 10.0.40.0 0.0.0.255
+ permit ip any any
+exit
+interface GigabitEthernet0/0.40
+ ip access-group ACL_IMPRIMANTE_C out
+end

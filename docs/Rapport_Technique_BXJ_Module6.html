@@ -1,0 +1,687 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Dossier Technique — BXJ Technologies (Module 6)</title>
+<style>
+  @page {
+    size: A4;
+    margin: 15mm 14mm 16mm 14mm;
+  }
+  :root {
+    --navy: #0f293a;
+    --teal: #115e59;
+    --emerald: #059669;
+    --mint-bg: #ecfdf5;
+    --amber: #b45309;
+    --amber-bg: #fffbeb;
+    --amber-border: #f59e0b;
+    --red: #b91c1c;
+    --red-bg: #fef2f2;
+    --slate: #334155;
+    --muted: #64748b;
+    --border: #cbd5e1;
+    --surface: #f8fafc;
+  }
+  * { box-sizing: border-box; }
+  body {
+    font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, Arial, sans-serif;
+    color: #1e293b;
+    line-height: 1.5;
+    font-size: 10.5pt;
+    margin: 0;
+    padding: 0;
+    background: #ffffff;
+  }
+  .container {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 24px;
+  }
+  .cover {
+    background: linear-gradient(135deg, #0b2430 0%, #114b46 100%);
+    color: #ffffff;
+    border-radius: 10px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    border-bottom: 5px solid #f59e0b;
+  }
+  .cover .kicker {
+    text-transform: uppercase;
+    letter-spacing: 1.4px;
+    font-size: 9pt;
+    color: #6ee7b7;
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  .cover h1 {
+    margin: 0 0 8px 0;
+    font-size: 21pt;
+    line-height: 1.2;
+    color: #ffffff;
+  }
+  .cover .subtitle {
+    font-size: 11pt;
+    color: #e2e8f0;
+    margin-bottom: 18px;
+  }
+  .meta-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px 18px;
+    background: rgba(255, 255, 255, 0.08);
+    padding: 12px 14px;
+    border-radius: 8px;
+    font-size: 9.5pt;
+  }
+  .meta-grid div strong { color: #a7f3d0; }
+
+  h2 {
+    color: var(--navy);
+    font-size: 14pt;
+    border-bottom: 2px solid var(--teal);
+    padding-bottom: 4px;
+    margin-top: 22px;
+    margin-bottom: 10px;
+    page-break-after: avoid;
+  }
+  h3 {
+    color: var(--teal);
+    font-size: 11.5pt;
+    margin-top: 15px;
+    margin-bottom: 6px;
+    page-break-after: avoid;
+  }
+  p { margin: 6px 0 10px 0; }
+  ul, ol { margin: 6px 0 12px 20px; padding: 0; }
+  li { margin-bottom: 4px; }
+
+  .callout {
+    border-left: 4px solid var(--teal);
+    background: var(--mint-bg);
+    padding: 10px 14px;
+    border-radius: 0 6px 6px 0;
+    margin: 12px 0;
+    font-size: 9.8pt;
+    break-inside: avoid;
+  }
+  .callout.warn {
+    border-left-color: var(--amber-border);
+    background: var(--amber-bg);
+  }
+  .callout.danger {
+    border-left-color: var(--red);
+    background: var(--red-bg);
+  }
+  .callout strong.title {
+    display: block;
+    margin-bottom: 3px;
+    color: var(--navy);
+  }
+
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 10px 0 16px 0;
+    font-size: 9pt;
+  }
+  th {
+    background: var(--navy);
+    color: #ffffff;
+    text-align: left;
+    padding: 7px 8px;
+    font-weight: 600;
+  }
+  td {
+    border: 1px solid var(--border);
+    padding: 6px 8px;
+    vertical-align: top;
+  }
+  tr:nth-child(even) td { background: var(--surface); }
+  tr { break-inside: avoid; }
+
+  .badge {
+    display: inline-block;
+    padding: 2px 7px;
+    border-radius: 999px;
+    font-size: 8pt;
+    font-weight: 700;
+    white-space: nowrap;
+  }
+  .badge.ok { background: #d1fae5; color: #065f46; }
+  .badge.part { background: #fef3c7; color: #92400e; }
+  .badge.fix { background: #fee2e2; color: #991b1b; }
+
+  code {
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 9pt;
+    background: #f1f5f9;
+    padding: 1px 4px;
+    border-radius: 3px;
+    color: #0f172a;
+  }
+  pre {
+    background: #0f172a;
+    color: #e2e8f0;
+    padding: 10px 12px;
+    border-radius: 6px;
+    font-family: Consolas, "Courier New", monospace;
+    font-size: 8.5pt;
+    overflow-x: auto;
+    line-height: 1.4;
+    break-inside: avoid;
+  }
+
+  .figure-box {
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px;
+    background: #ffffff;
+    margin: 14px 0;
+    break-inside: avoid;
+  }
+  .figure-caption {
+    font-size: 8.8pt;
+    color: var(--slate);
+    margin-top: 8px;
+    font-style: italic;
+  }
+
+  .annexe-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-top: 10px;
+  }
+  .cap-card {
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 8px;
+    background: #ffffff;
+    break-inside: avoid;
+  }
+  .cap-card.wide {
+    grid-column: span 2;
+  }
+  .cap-card img {
+    width: 100%;
+    height: auto;
+    max-height: 270px;
+    object-fit: contain;
+    border: 1px solid #e2e8f0;
+    border-radius: 4px;
+    background: #f8fafc;
+  }
+  .cap-card.wide img {
+    max-height: 360px;
+  }
+  .cap-label {
+    font-size: 8.5pt;
+    margin-top: 6px;
+    color: #1e293b;
+  }
+  .cap-label strong { color: var(--navy); }
+  .page-break { page-break-before: always; }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <div class="cover">
+    <div class="kicker">Projet Pratique Fin de Module 6 · Ingénierie Réseau</div>
+    <h1>Dossier Technique d’Infrastructure Réseau Multi-Sites — BXJ Technologies</h1>
+    <div class="subtitle">Segmentation VLAN 802.1Q, Sécurité Couche 2, Router-on-a-Stick, DHCP, Wi-Fi WPA2-PSK, Routage Statique WAN, ACLs, Durcissement SSHv2 et Sauvegarde TFTP</div>
+    <div class="meta-grid">
+      <div><strong>Entreprise étudiée :</strong> BXJ Technologies</div>
+      <div><strong>Environnement :</strong> Cisco Packet Tracer (2911 &amp; 2960)</div>
+      <div><strong>Topologie WAN :</strong> 3 sites en chaîne (Site A ↔ Site B ↔ Site C)</div>
+      <div><strong>Auteur / Chef de projet :</strong> LESENGE NGANI SHADAI</div>
+      <div><strong>Période du dossier :</strong> Novembre – Décembre 2026</div>
+      <div><strong>Dépôt associé :</strong> Configurations IOS + Maquette + Cahier de recette</div>
+    </div>
+  </div>
+
+  <div class="callout">
+    <strong class="title">Règle de lecture des preuves</strong>
+    Les captures <code>cap-01</code> à <code>cap-31</code> présentées en Annexe A proviennent directement des fichiers et captures de la maquette <code>Module 6.pkt</code> fournie. Conformément à une démarche d’audit rigoureuse, les écarts réels relevés (ordre d’une règle ACL sur <code>R2</code>, option DNS sur <code>Laptop1</code>/<code>Laptop2</code>, présence résiduelle de <code>port-security</code> sur <code>Gi0/1</code> dans les captures d’accès, sous-interface <code>Gi0/0.999</code> sur <code>R1</code>, préfixe <code>10.0.x</code> vs <code>10.10.x</code> sur le Site C et nomenclature TFTP) sont explicitement signalés sans être dissimulés, accompagnés de leurs correctifs exacts dans le dossier <code>configs/</code>.
+  </div>
+
+  <h2>1. Synthèse exécutive &amp; État général de la maquette</h2>
+  <p>L’infrastructure de <strong>BXJ Technologies</strong> unifie trois implantations géographiques : le <strong>Site A</strong> (Siège Social), le <strong>Site B</strong> (Succursale Centrale Pivot) et le <strong>Site C</strong> (Nouvelle Extension Opérationnelle), reliés en topologie bus sans liaison directe A–C. Tous les échanges inter-sites transitent obligatoirement par le routeur <code>R2-SITE-B</code>.</p>
+  <p>Les preuves fournies démontrent la mise en place de l’ensemble de la topologie physique (zéro voyant ambre, liaisons sans fil actives sur les 3 laptops), des trunks <code>802.1Q</code> avec VLAN natif <code>999</code> sur les commutateurs de distribution, du routage statique sans aucune route par défaut, de l’accès <code>SSH</code> fonctionnel depuis <code>PC ADMIN 1</code> et <code>PC ADMIN 2</code> (et rejeté depuis le Site C), du timeout d’inactivité console, et de l’export des 9 sauvegardes vers les serveurs TFTP. Plusieurs ajustements ciblés restent nécessaires avant le dépôt final pour satisfaire 100 % des critères du barème (39 points).</p>
+
+  <table>
+    <thead>
+      <tr>
+        <th>Domaine technique</th>
+        <th>Statut</th>
+        <th>Éléments confirmés par captures</th>
+        <th>Écarts / Actions requises avant remise</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>Topologie &amp; Câblage</strong></td>
+        <td><span class="badge part">Partiel</span></td>
+        <td>3 sites en chaîne, tous voyants verts, Wi-Fi actif sur <code>Laptop0/1/2</code> (<code>cap-01</code>).</td>
+        <td>Activer l’affichage des noms de ports dans Packet Tracer et uniformiser les noms d’hôtes.</td>
+      </tr>
+      <tr>
+        <td><strong>VLANs &amp; Trunks 802.1Q</strong></td>
+        <td><span class="badge part">Partiel</span></td>
+        <td>Trunks <code>Gi0/1</code> et <code>Gi0/2</code> en <code>802.1q</code>, VLAN natif <code>999</code> sur <code>SW-DIST-A/B/C</code> (<code>cap-11..13</code>).</td>
+        <td>Fournir <code>show vlan brief</code> et captures <code>show interfaces trunk</code> propres sur <code>SW-ACC-A/B/C</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>Sécurité Couche 2</strong></td>
+        <td><span class="badge fix">À corriger</span></td>
+        <td><code>Fa0/1–3, Fa0/5–7</code> en <code>Max 2</code> / <code>Restrict</code> sur <code>SW-ACC-A</code> (<code>cap-08</code>).</td>
+        <td>Les captures <code>cap-08..10</code> montrent encore <code>Gig0/1</code> en <code>Secure-shutdown</code> : retirer <code>port-security</code> de <code>Gi0/1</code> et recapturer.</td>
+      </tr>
+      <tr>
+        <td><strong>Router-on-a-Stick</strong></td>
+        <td><span class="badge part">Partiel</span></td>
+        <td>Sous-interfaces actives sur <code>R1</code> et <code>R2</code> ; routage inter-VLAN validé par pings locaux.</td>
+        <td>Supprimer <code>Gi0/0.999</code> (<code>192.168.99.1</code>) sur <code>R1</code> (<code>cap-15..16</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>DHCP &amp; Wi-Fi WPA2</strong></td>
+        <td><span class="badge fix">À corriger</span></td>
+        <td><code>Laptop0/1/2</code> associés et adressés en <code>.30.21</code> (<code>cap-05..07</code>).</td>
+        <td>Corriger le DNS DHCP sur B (<code>172.16.20.10</code>) et C (<code>.20.10</code>) ; ajouter <code>ipconfig /all</code> d’un PC filaire DHCP et <code>show ip dhcp binding</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>WAN /30 &amp; Routage Statique</strong></td>
+        <td><span class="badge part">Partiel</span></td>
+        <td>Zéro route par défaut (<code>Gateway of last resort is not set</code>), pings <code>Laptop1</code> vers A et C (<code>cap-14..16, 29..30</code>).</td>
+        <td>Harmoniser Site C en <code>10.10.x.x</code> (vs <code>10.0.x</code> observé), capturer <code>show ip route static</code> sur <code>R3</code> et ping direct <code>A ↔ C</code> (<code>TTL=125</code>).</td>
+      </tr>
+      <tr>
+        <td><strong>ACLs (Imprimantes &amp; VTY)</strong></td>
+        <td><span class="badge fix">À corriger</span></td>
+        <td><code>ACL_PRINT_SITE_A</code> (<code>4 matches</code>), <code>ACL_SSH_ADMIN</code> (<code>4 matches</code>), SSH refusé sur Site C (<code>cap-20..26</code>).</td>
+        <td>Sur <code>R2</code> (<code>cap-26</code>), <code>60 permit ip any any</code> précède les <code>deny</code> (70–80) : réordonner l’ACL et capturer des pings distants bloqués.</td>
+      </tr>
+      <tr>
+        <td><strong>SSHv2 &amp; Sauvegarde TFTP</strong></td>
+        <td><span class="badge part">Partiel</span></td>
+        <td>SSH OK sur <code>R1</code>/<code>R2</code>, timeout sur <code>SW-DIST-B</code>, 9 fichiers sur <code>Server0/1/2</code> (<code>cap-17..19, 27..28, 31</code>).</td>
+        <td>Renommer les sauvegardes <code>*-config</code> en <code>*-CFG</code> ; ajouter capture <code>show ip ssh</code> et clé RSA <code>2048</code>.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>2. Section 1 — Architecture Multi-Sites &amp; Schémas</h2>
+  <p>Chaque implantation déploie une architecture hiérarchique à trois niveaux : un routeur <strong>Cisco 2911</strong> assurant le routage inter-VLAN, le DHCP, le filtrage ACL et l’interconnexion WAN <code>/30</code> ; un commutateur de distribution <strong>Cisco 2960</strong> (<code>SW-DIST</code>) agrégeant le trafic via deux trunks <code>802.1Q</code> (VLAN natif <code>999</code>) ; et un commutateur d’accès <strong>Cisco 2960</strong> (<code>SW-ACC</code>) connectant les postes de travail, le serveur TFTP, la borne Wi-Fi (VLAN <code>30</code>), l’imprimante (VLAN <code>40</code>) et les caméras IP (VLAN <code>60</code>).</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 920 315" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architecture logique multi-sites BXJ Technologies">
+      <rect x="0" y="0" width="920" height="315" fill="#f8fafc" rx="8"/>
+      <!-- Site A -->
+      <rect x="16" y="16" width="270" height="282" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="1.5"/>
+      <text x="151" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#065f46">SITE A · Siège (192.168.x.0/24)</text>
+      <rect x="76" y="50" width="150" height="44" rx="6" fill="#0f293a"/>
+      <text x="151" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">R1-SITE-A (2911)</text>
+      <text x="151" y="84" text-anchor="middle" font-size="9" fill="#a7f3d0">Gi0/0.10 .20 .30 .40 .60</text>
+      <line x1="151" y1="94" x2="151" y2="122" stroke="#0f293a" stroke-width="2"/>
+      <text x="158" y="112" font-size="8.5" fill="#334155">Trunk 802.1Q (natif 999)</text>
+      <rect x="76" y="122" width="150" height="38" rx="6" fill="#115e59"/>
+      <text x="151" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-DIST-A (2960)</text>
+      <text x="151" y="153" text-anchor="middle" font-size="8.5" fill="#d1fae5">SVI VLAN 20 : 192.168.20.2</text>
+      <line x1="151" y1="160" x2="151" y2="186" stroke="#0f293a" stroke-width="2"/>
+      <rect x="76" y="186" width="150" height="38" rx="6" fill="#0d9488"/>
+      <text x="151" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-ACC-A (2960)</text>
+      <text x="151" y="217" text-anchor="middle" font-size="8.5" fill="#ecfdf5">SVI VLAN 20 : 192.168.20.3</text>
+      <rect x="28" y="236" width="246" height="50" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="151" y="251" text-anchor="middle" font-size="8.8" fill="#1e293b">V10: PC-ADMIN-A (.2), PC-A1 | V20: SRV-TFTP (.10)</text>
+      <text x="151" y="265" text-anchor="middle" font-size="8.8" fill="#1e293b">V30: AP-A + Laptop0 | V40: PRN-A (.10, ACL)</text>
+      <text x="151" y="279" text-anchor="middle" font-size="8.8" fill="#1e293b">V60: CAM-A1/A2 (.11/.12)</text>
+
+      <!-- Site B -->
+      <rect x="325" y="16" width="270" height="282" rx="8" fill="#eff6ff" stroke="#2563eb" stroke-width="1.5"/>
+      <text x="460" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#1e40af">SITE B · Pivot (172.16.x.0/24)</text>
+      <rect x="385" y="50" width="150" height="44" rx="6" fill="#0f293a"/>
+      <text x="460" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">R2-SITE-B (2911)</text>
+      <text x="460" y="84" text-anchor="middle" font-size="9" fill="#93c5fd">Gi0/0.10 .20 .30 .40 .60</text>
+      <line x1="460" y1="94" x2="460" y2="122" stroke="#0f293a" stroke-width="2"/>
+      <text x="467" y="112" font-size="8.5" fill="#334155">Trunk 802.1Q (natif 999)</text>
+      <rect x="385" y="122" width="150" height="38" rx="6" fill="#115e59"/>
+      <text x="460" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-DIST-B (2960)</text>
+      <text x="460" y="153" text-anchor="middle" font-size="8.5" fill="#d1fae5">SVI VLAN 20 : 172.16.20.2</text>
+      <line x1="460" y1="160" x2="460" y2="186" stroke="#0f293a" stroke-width="2"/>
+      <rect x="385" y="186" width="150" height="38" rx="6" fill="#0d9488"/>
+      <text x="460" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-ACC-B (2960)</text>
+      <text x="460" y="217" text-anchor="middle" font-size="8.5" fill="#ecfdf5">SVI VLAN 20 : 172.16.20.3</text>
+      <rect x="337" y="236" width="246" height="50" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="460" y="251" text-anchor="middle" font-size="8.8" fill="#1e293b">V10: PC-ADMIN-B (.2), PC-B1 | V20: SRV-TFTP (.10)</text>
+      <text x="460" y="265" text-anchor="middle" font-size="8.8" fill="#1e293b">V30: AP-B + Laptop1 | V40: PRN-B (.10, ACL)</text>
+      <text x="460" y="279" text-anchor="middle" font-size="8.8" fill="#1e293b">V60: CAM-B1/B2 (.11/.12)</text>
+
+      <!-- Site C -->
+      <rect x="634" y="16" width="270" height="282" rx="8" fill="#fefce8" stroke="#ca8a04" stroke-width="1.5"/>
+      <text x="769" y="36" text-anchor="middle" font-size="12" font-weight="700" fill="#854d0e">SITE C · Extension (10.10.x.0/24*)</text>
+      <rect x="694" y="50" width="150" height="44" rx="6" fill="#0f293a"/>
+      <text x="769" y="69" text-anchor="middle" font-size="11" font-weight="700" fill="#ffffff">R3-SITE-C (2911)</text>
+      <text x="769" y="84" text-anchor="middle" font-size="9" fill="#fde68a">Gi0/0.10 .20 .30 .40 .60</text>
+      <line x1="769" y1="94" x2="769" y2="122" stroke="#0f293a" stroke-width="2"/>
+      <text x="776" y="112" font-size="8.5" fill="#334155">Trunk 802.1Q (natif 999)</text>
+      <rect x="694" y="122" width="150" height="38" rx="6" fill="#115e59"/>
+      <text x="769" y="140" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-DIST-C (2960)</text>
+      <text x="769" y="153" text-anchor="middle" font-size="8.5" fill="#d1fae5">SVI VLAN 20 : 10.10.20.2</text>
+      <line x1="769" y1="160" x2="769" y2="186" stroke="#0f293a" stroke-width="2"/>
+      <rect x="694" y="186" width="150" height="38" rx="6" fill="#0d9488"/>
+      <text x="769" y="204" text-anchor="middle" font-size="10.5" font-weight="700" fill="#ffffff">SW-ACC-C (2960)</text>
+      <text x="769" y="217" text-anchor="middle" font-size="8.5" fill="#ecfdf5">SVI VLAN 20 : 10.10.20.3</text>
+      <rect x="646" y="236" width="246" height="50" rx="5" fill="#ffffff" stroke="#94a3b8"/>
+      <text x="769" y="251" text-anchor="middle" font-size="8.8" fill="#1e293b">V10: PC-C1, PC-C2 (sans Admin) | V20: SRV-TFTP (.10)</text>
+      <text x="769" y="265" text-anchor="middle" font-size="8.8" fill="#1e293b">V30: AP-C + Laptop2 | V40: PRN-C (.10, ACL)</text>
+      <text x="769" y="279" text-anchor="middle" font-size="8.8" fill="#1e293b">V60: CAM-C1/C2 (.11/.12)</text>
+
+      <!-- WAN Links -->
+      <line x1="226" y1="72" x2="385" y2="72" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <rect x="255" y="53" width="100" height="16" rx="3" fill="#ffffff" stroke="#dc2626"/>
+      <text x="305" y="64" text-anchor="middle" font-size="8.3" font-weight="700" fill="#991b1b">10.0.12.0/30</text>
+      <text x="242" y="84" font-size="8" fill="#334155">Gi0/1 (.1)</text>
+      <text x="342" y="84" font-size="8" fill="#334155">Gi0/1 (.2)</text>
+
+      <line x1="535" y1="72" x2="694" y2="72" stroke="#dc2626" stroke-width="2.5" stroke-dasharray="5,3"/>
+      <rect x="564" y="53" width="100" height="16" rx="3" fill="#ffffff" stroke="#dc2626"/>
+      <text x="614" y="64" text-anchor="middle" font-size="8.3" font-weight="700" fill="#991b1b">10.0.23.0/30</text>
+      <text x="550" y="84" font-size="8" fill="#334155">Gi0/2 (.1)</text>
+      <text x="650" y="84" font-size="8" fill="#334155">Gi0/1 (.2)</text>
+    </svg>
+    <div class="figure-caption">Figure 1. Architecture logique multi-sites en chaîne (Router-on-a-Stick, trunks natif 999 et liaisons WAN /30). *Note : les captures du Site C montrent actuellement 10.0.x.x au lieu de 10.10.x.x.</div>
+  </div>
+
+  <h2>3. Section 2 — Plan d’Adressage IP (VLSM)</h2>
+
+  <h3>3.1 Liaisons WAN point-à-point (/30)</h3>
+  <table>
+    <thead>
+      <tr><th>Liaison</th><th>Sous-réseau</th><th>Masque</th><th>Interface A</th><th>Interface B</th><th>Câblage</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>Site A ↔ Site B</td><td><code>10.0.12.0/30</code></td><td><code>255.255.255.252</code></td><td><code>R1 Gi0/1</code> : <code>10.0.12.1</code></td><td><code>R2 Gi0/1</code> : <code>10.0.12.2</code></td><td>Croisé</td></tr>
+      <tr><td>Site B ↔ Site C</td><td><code>10.0.23.0/30</code></td><td><code>255.255.255.252</code></td><td><code>R2 Gi0/2</code> : <code>10.0.23.1</code></td><td><code>R3 Gi0/1</code> : <code>10.0.23.2</code></td><td>Croisé</td></tr>
+    </tbody>
+  </table>
+
+  <h3>3.2 Tableaux d’adressage par équipement (Sites A, B et C)</h3>
+  <table>
+    <thead>
+      <tr>
+        <th>Site</th><th>Équipement</th><th>Interface / Port</th><th>Réseau</th><th>Masque</th><th>Passerelle</th><th>Plage DHCP utile</th><th>Mode d’attribution</th>
+      </tr>
+    </thead>
+    <tbody>
+      <tr><td>A</td><td><code>R1-SITE-A</code></td><td><code>Gi0/0.10</code> .. <code>.60</code></td><td><code>192.168.{10,20,30,40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td>— (est la GW <code>.1</code>)</td><td><code>.21–.254</code> (sauf V20)</td><td>Statique (<code>.1</code>)</td></tr>
+      <tr><td>A</td><td><code>SW-DIST-A</code> / <code>SW-ACC-A</code></td><td><code>Vlan20</code></td><td><code>192.168.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.20.1</code></td><td>—</td><td>Statique (<code>.2</code> / <code>.3</code>)</td></tr>
+      <tr><td>A</td><td><code>PC-ADMIN-A</code> / <code>PC-A1</code></td><td><code>Fa0/1</code> / <code>Fa0/2</code> (V10)</td><td><code>192.168.10.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.10.1</code></td><td><code>.21–.254</code></td><td>Fixe <code>.2</code> / DHCP <code>≥ .21</code></td></tr>
+      <tr><td>A</td><td><code>SRV-TFTP-A</code></td><td><code>Fa0/3</code> (V20)</td><td><code>192.168.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.20.1</code></td><td>—</td><td>Statique (<code>192.168.20.10</code>)</td></tr>
+      <tr><td>A</td><td><code>AP-A</code> + <code>Laptop0</code></td><td><code>Fa0/4</code> (V30)</td><td><code>192.168.30.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.30.1</code></td><td><code>.21–.254</code></td><td>DHCP (<code>.30.21</code> relevé)</td></tr>
+      <tr><td>A</td><td><code>PRN-A</code> / <code>CAM-A1..2</code></td><td><code>Fa0/5</code> / <code>Fa0/6–7</code></td><td><code>192.168.{40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td><code>192.168.{40,60}.1</code></td><td><code>.21–.254</code></td><td>Statique (<code>.40.10</code> / <code>.60.11–12</code>)</td></tr>
+      <tr><td>B</td><td><code>R2-SITE-B</code></td><td><code>Gi0/0.10</code> .. <code>.60</code></td><td><code>172.16.{10,20,30,40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td>— (est la GW <code>.1</code>)</td><td><code>.21–.254</code> (sauf V20)</td><td>Statique (<code>.1</code>)</td></tr>
+      <tr><td>B</td><td><code>SW-DIST-B</code> / <code>SW-ACC-B</code></td><td><code>Vlan20</code></td><td><code>172.16.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>172.16.20.1</code></td><td>—</td><td>Statique (<code>.2</code> / <code>.3</code>)</td></tr>
+      <tr><td>B</td><td><code>PC-ADMIN-B</code> / <code>PC-B1</code></td><td><code>Fa0/1</code> / <code>Fa0/2</code> (V10)</td><td><code>172.16.10.0/24</code></td><td><code>255.255.255.0</code></td><td><code>172.16.10.1</code></td><td><code>.21–.254</code></td><td>Fixe <code>.2</code> / DHCP <code>≥ .21</code></td></tr>
+      <tr><td>B</td><td><code>SRV-TFTP-B</code></td><td><code>Fa0/3</code> (V20)</td><td><code>172.16.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>172.16.20.1</code></td><td>—</td><td>Statique (<code>172.16.20.10</code>)</td></tr>
+      <tr><td>B</td><td><code>AP-B</code> + <code>Laptop1</code></td><td><code>Fa0/4</code> (V30)</td><td><code>172.16.30.0/24</code></td><td><code>255.255.255.0</code></td><td><code>172.16.30.1</code></td><td><code>.21–.254</code></td><td>DHCP (<code>.30.21</code> relevé)</td></tr>
+      <tr><td>B</td><td><code>PRN-B</code> / <code>CAM-B1..2</code></td><td><code>Fa0/5</code> / <code>Fa0/6–7</code></td><td><code>172.16.{40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td><code>172.16.{40,60}.1</code></td><td><code>.21–.254</code></td><td>Statique (<code>.40.10</code> / <code>.60.11–12</code>)</td></tr>
+      <tr><td>C</td><td><code>R3-SITE-C</code></td><td><code>Gi0/0.10</code> .. <code>.60</code></td><td><code>10.10.{10,20,30,40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td>— (est la GW <code>.1</code>)</td><td><code>.21–.254</code> (sauf V20)</td><td>Statique (<code>.1</code>) *(relevé en <code>10.0.x</code>)*</td></tr>
+      <tr><td>C</td><td><code>SW-DIST-C</code> / <code>SW-ACC-C</code></td><td><code>Vlan20</code></td><td><code>10.10.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>10.10.20.1</code></td><td>—</td><td>Statique (<code>.2</code> / <code>.3</code>)</td></tr>
+      <tr><td>C</td><td><code>PC-C1</code> / <code>PC-C2</code></td><td><code>Fa0/1</code> / <code>Fa0/2</code> (V10)</td><td><code>10.10.10.0/24</code></td><td><code>255.255.255.0</code></td><td><code>10.10.10.1</code></td><td><code>.21–.254</code></td><td>DHCP <code>≥ .21</code> *(PC ADMIN 3 en <code>10.0.10.2</code>)*</td></tr>
+      <tr><td>C</td><td><code>SRV-TFTP-C</code></td><td><code>Fa0/3</code> (V20)</td><td><code>10.10.20.0/24</code></td><td><code>255.255.255.0</code></td><td><code>10.10.20.1</code></td><td>—</td><td>Statique (<code>10.10.20.10</code>) *(relevé <code>10.0.20.10</code>)*</td></tr>
+      <tr><td>C</td><td><code>AP-C</code> + <code>Laptop2</code></td><td><code>Fa0/4</code> (V30)</td><td><code>10.10.30.0/24</code></td><td><code>255.255.255.0</code></td><td><code>10.10.30.1</code></td><td><code>.21–.254</code></td><td>DHCP *(relevé <code>10.0.30.21</code>)*</td></tr>
+      <tr><td>C</td><td><code>PRN-C</code> / <code>CAM-C1..2</code></td><td><code>Fa0/5</code> / <code>Fa0/6–7</code></td><td><code>10.10.{40,60}.0/24</code></td><td><code>255.255.255.0</code></td><td><code>10.10.{40,60}.1</code></td><td><code>.21–.254</code></td><td>Statique (<code>.40.10</code> / <code>.60.11–12</code>)</td></tr>
+    </tbody>
+  </table>
+
+  <h2>4. Section 3 — Ingénierie Réseau &amp; Explications Théoriques</h2>
+
+  <h3>4.1 Segmentation IEEE 802.1Q et parade contre le Double Tagging</h3>
+  <p>La norme <strong>IEEE 802.1Q</strong> insère un champ de <strong>4 octets</strong> (<code>TPID 0x8100</code>, priorité 3 bits, DEI 1 bit et <code>VID</code> 12 bits) après l’adresse MAC source pour multiplexer plusieurs VLANs sur une liaison Trunk. Les ports d’accès échangent des trames non étiquetées ; le commutateur ajoute l’étiquette à l’entrée du trunk et la retire à la sortie. Par exception, les trames du <strong>VLAN natif</strong> traversent le trunk sans étiquette.</p>
+  <p>Si le VLAN natif reste fixé sur le VLAN <code>1</code> par défaut, un attaquant relié à un port du VLAN <code>1</code> peut forger une trame portant <strong>deux étiquettes</strong> (externe = VLAN <code>1</code>, interne = VLAN cible ex. <code>20</code>). Le premier switch retire l’étiquette externe (correspondant au VLAN natif) et transmet la trame sur le trunk avec l’étiquette interne ; le second switch lit cette étiquette et délivre la trame dans le VLAN <code>20</code> (<em>VLAN Hopping</em> unidirectionnel). La parade consiste à configurer un <strong>VLAN natif dédié et non routé (<code>999 NATIVE_SEC</code>)</strong> aux deux bouts de chaque trunk, à n’y placer aucun port d’accès et à fermer (<code>shutdown</code>) tous les ports dormants.</p>
+
+  <div class="figure-box">
+    <svg viewBox="0 0 920 128" width="100%" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cheminement aller et retour ICMP entre Site A et Site C">
+      <rect x="0" y="0" width="920" height="128" fill="#f8fafc" rx="8"/>
+      <rect x="18" y="26" width="130" height="54" rx="6" fill="#0d9488"/>
+      <text x="83" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">PC-A1 (Site A)</text>
+      <text x="83" y="65" text-anchor="middle" font-size="8.5" fill="#ecfdf5">192.168.10.21 · TTL 128</text>
+
+      <line x1="148" y1="45" x2="215" y2="45" stroke="#0f293a" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="215" y1="62" x2="148" y2="62" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <rect x="215" y="26" width="130" height="54" rx="6" fill="#0f293a"/>
+      <text x="280" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">R1-SITE-A</text>
+      <text x="280" y="65" text-anchor="middle" font-size="8.5" fill="#a7f3d0">GW .10.1 · TTL → 127</text>
+
+      <line x1="345" y1="45" x2="412" y2="45" stroke="#0f293a" stroke-width="2"/>
+      <line x1="412" y1="62" x2="345" y2="62" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <rect x="412" y="26" width="130" height="54" rx="6" fill="#1e40af"/>
+      <text x="477" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">R2-SITE-B (Pivot)</text>
+      <text x="477" y="65" text-anchor="middle" font-size="8.5" fill="#dbeafe">10.0.12.2 → .23.2 · TTL → 126</text>
+
+      <line x1="542" y1="45" x2="609" y2="45" stroke="#0f293a" stroke-width="2"/>
+      <line x1="609" y1="62" x2="542" y2="62" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <rect x="609" y="26" width="130" height="54" rx="6" fill="#0f293a"/>
+      <text x="674" y="48" text-anchor="middle" font-size="10.5" font-weight="700" fill="#fff">R3-SITE-C</text>
+      <text x="674" y="65" text-anchor="middle" font-size="8.5" fill="#fde68a">Gi0/0.20 · TTL → 125</text>
+
+      <line x1="739" y1="45" x2="788" y2="45" stroke="#0f293a" stroke-width="2"/>
+      <line x1="788" y1="62" x2="739" y2="62" stroke="#059669" stroke-width="2" stroke-dasharray="4,3"/>
+
+      <rect x="788" y="26" width="116" height="54" rx="6" fill="#ca8a04"/>
+      <text x="846" y="48" text-anchor="middle" font-size="10" font-weight="700" fill="#fff">SRV-TFTP-C</text>
+      <text x="846" y="65" text-anchor="middle" font-size="8.5" fill="#fefce8">10.10.20.10 · TTL 125</text>
+
+      <text x="460" y="108" text-anchor="middle" font-size="9" fill="#334155">Aller (trait plein) : routage explicite via Next-Hop · Retour (pointillés) : routes symétriques R3 → R2 → R1 · Décrémentation totale : 3 sauts (TTL ≈ 125)</text>
+    </svg>
+    <div class="figure-caption">Figure 2. Cheminement aller et retour d’un paquet ICMP émis du Site A vers le serveur du Site C.</div>
+  </div>
+
+  <h3>4.2 Proscription de la route par défaut (0.0.0.0/0) et cheminement ICMP</h3>
+  <p>Dans un WAN fermé sans sortie Internet, toute route par défaut <code>0.0.0.0/0</code> masque les oublis ou fautes de frappe dans les tables de routage et expose la topologie en chaîne à des boucles de routage (deux routeurs se renvoyant mutuellement un préfixe inconnu jusqu’à expiration du TTL). L’usage exclusif de routes statiques explicites garantit un diagnostic immédiat (<code>Destination host unreachable</code> dès le premier saut) sans fuite de trafic.</p>
+  <p>Lors d’un <code>ping</code> de <code>PC-A1</code> (<code>192.168.10.21</code>) vers <code>SRV-TFTP-C</code> (<code>10.10.20.10</code>), le poste résout par ARP sa passerelle <code>192.168.10.1</code> (<code>R1</code>, VLAN <code>10</code>). <code>R1</code> consulte sa table, trouve <code>10.10.20.0/24 via 10.0.12.2</code> et sort sur <code>Gi0/1</code> (TTL 127). <code>R2</code> route via <code>10.0.23.2</code> sur <code>Gi0/2</code> (TTL 126). <code>R3</code> reconnaît le réseau connecté <code>Gi0/0.20</code> (TTL 125), résout l’ARP de <code>SRV-TFTP-C</code> et livre la trame dans le VLAN <code>20</code>. La réponse suit le chemin symétrique <code>R3 → 10.0.23.1 (R2) → 10.0.12.1 (R1) → Gi0/0.10 → PC-A1</code>.</p>
+
+  <h3>4.3 Durcissement d’administration : Telnet, mots de passe et Timeout 30 s</h3>
+  <p>Telnet et TFTP transmettent les identifiants et configurations en clair sur le réseau. Dans la <code>running-config</code>, <code>service password-encryption</code> n’applique qu’une obfuscation réversible (type 7) ; le durcissement exige donc <code>enable secret</code> et <code>username ... secret</code> (hash non réversible) combinés à <strong>SSHv2</strong> (session chiffrée et authentification du serveur par clé <strong>RSA 2048 bits</strong>). La temporisation <code>exec-timeout 0 30</code> sur <code>line con 0</code> et <code>line vty</code> ferme toute session inactive après 30 secondes afin d’éviter qu’un tiers ne profite d’un terminal oublié ouvert avec droits de privilège <code>15</code> (rebond physique ou saturation des lignes VTY).</p>
+
+  <div class="page-break"></div>
+
+  <h2>5. Section 3 (suite) — Cahier de Recette</h2>
+  <table>
+    <thead>
+      <tr><th>N°</th><th>Contrôle</th><th>Résultat attendu</th><th>Preuve observée</th><th>Statut</th></tr>
+    </thead>
+    <tbody>
+      <tr><td>01</td><td>Topologie Packet Tracer</td><td>Zéro voyant ambre, 3 sites en bus, noms de ports</td><td><code>cap-01</code> : voyants verts, Wi-Fi actif (labels ports à afficher)</td><td><span class="badge part">Partiel</span></td></tr>
+      <tr><td>02</td><td>DHCP filaire &amp; Admin</td><td>Admin <code>.2</code>, clients DHCP <code>≥ .21</code>, DNS <code>.20.10</code></td><td><code>cap-02..04</code> : PC Admin OK (manque PC filaire DHCP + <code>show ip dhcp binding</code>)</td><td><span class="badge part">Partiel</span></td></tr>
+      <tr><td>03</td><td>Wi-Fi SSID <code>BXJ</code></td><td>WPA2-PSK AES, bail VLAN <code>30 ≥ .21</code>, DNS <code>.20.10</code></td><td><code>cap-05..07</code> : baux <code>.30.21</code> OK ; DNS B/C erronés</td><td><span class="badge fix">À corriger</span></td></tr>
+      <tr><td>04</td><td>Trunks <code>802.1Q</code></td><td>Mode <code>trunk</code>, natif <code>999</code> sur 6 switchs</td><td><code>cap-11..13</code> : OK sur <code>SW-DIST-A/B/C</code> (fournir ACC et <code>show vlan brief</code>)</td><td><span class="badge part">Partiel</span></td></tr>
+      <tr><td>05</td><td>Port-Security &amp; Shutdown</td><td><code>Max 2</code>, <code>sticky</code>, <code>restrict</code> sur filaires ; pas sur <code>Gi0/1</code> ni AP</td><td><code>cap-08..10</code> : <code>Fa0/1–3,5–7</code> OK sur A, mais <code>Gi0/1</code> encore sécurisé dans ces captures</td><td><span class="badge fix">À corriger</span></td></tr>
+      <tr><td>06</td><td>Router-on-a-Stick &amp; WAN</td><td>Sous-interfaces <code>.10,.20,.30,.40,.60</code> ; aucune <code>0.0.0.0/0</code></td><td><code>cap-14..16</code> : aucune <code>S*</code> ; <code>Gi0/0.999</code> en trop sur <code>R1</code></td><td><span class="badge fix">À corriger</span></td></tr>
+      <tr><td>07</td><td>SSHv2 &amp; Timeout 30 s</td><td>SSH autorisé (<code>192.168.10.2</code>, <code>172.16.10.2</code>), refusé ailleurs, timeout 30 s</td><td><code>cap-17..20</code> : SSH OK R1/R2, refus Site C, timeout <code>SW-DIST-B</code> (ajouter <code>show ip ssh</code>)</td><td><span class="badge part">Partiel</span></td></tr>
+      <tr><td>08</td><td>ACL Imprimantes</td><td>Local OK, distant bloqué, autres flux OK</td><td><code>cap-21..26</code> : local OK ; ordre inversé sur <code>R2</code> (<code>permit any</code> avant <code>deny</code>)</td><td><span class="badge fix">À corriger</span></td></tr>
+      <tr><td>09</td><td>Connectivité A ↔ C</td><td>Ping bout en bout réussi</td><td><code>cap-29..30</code> : <code>Laptop1</code> → A et C OK (ajouter ping direct <code>A ↔ C</code>)</td><td><span class="badge part">Partiel</span></td></tr>
+      <tr><td>10</td><td>Sauvegardes TFTP</td><td>9 fichiers <code>*-CFG</code> sur 3 serveurs <code>.20.10</code></td><td><code>cap-27, 28, 31</code> : 9 fichiers présents en <code>*-config</code> au lieu de <code>*-CFG</code></td><td><span class="badge fix">À corriger</span></td></tr>
+    </tbody>
+  </table>
+
+  <h2>6. Section 4 — Bilan d’Exploitation (Incidents Réels &amp; Plan de Clôture)</h2>
+  <table>
+    <thead>
+      <tr><th>Incident réel rencontré</th><th>Symptôme observé</th><th>Cause racine</th><th>Solution technique appliquée</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td><strong>1. Laptop0 isolé en APIPA</strong></td>
+        <td>Absence de lien sans fil vers <code>Access Point0</code> et adresse <code>169.254.124.146</code>.</td>
+        <td>AP configuré en <code>5 GHz</code> (canal <code>112</code>) incompatible avec la carte <code>WPC300N</code> (<code>2.4 GHz</code> uniquement).</td>
+        <td>Passage de la radio AP en <code>2.4 GHz</code> (<code>BXJ</code>, <code>WPA2-PSK AES</code>), rétablissant le bail <code>192.168.30.21</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>2. Trunks bloqués &amp; pertes DHCP/SSH</strong></td>
+        <td>Erreurs <code>PSECURE_VIOLATION</code> / <code>err-disable</code> sur <code>Gi0/1</code>, <code>NATIVE_VLAN_MISMATCH</code>, sous-interfaces muettes.</td>
+        <td><code>port-security</code> activé sur l’interface montante <code>Gi0/1</code> (empêchant le mode trunk et bloquant les MAC distantes).</td>
+        <td>Suppression de <code>port-security</code> sur <code>Gi0/1</code>, passage en <code>mode trunk</code> natif <code>999</code> et restriction du <code>port-security</code> aux ports filaires <code>Fa0/1–3, Fa0/5–7</code>.</td>
+      </tr>
+      <tr>
+        <td><strong>3. Échec TFTP &amp; ping inter-sites C</strong></td>
+        <td><code>Timed out</code> TFTP sur <code>Switch0</code> ; <code>Destination host unreachable</code> depuis <code>R2</code> vers <code>10.0.20.10</code>.</td>
+        <td>SVI VLAN 20 absente sur le switch d’accès et divergence de préfixe sur le Site C (<code>10.0.x</code> vs <code>10.10.x</code>).</td>
+        <td>Création des SVI VLAN 20 (<code>.20.2</code> / <code>.20.3</code>) + passerelle <code>.20.1</code> et alignement des tables de routage statique.</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <div class="callout warn">
+    <strong class="title">Checklist rapide de clôture (6 actions avant de zipper pour le rendu)</strong>
+    <ol>
+      <li>Réordonner <code>ACL_IMPRIMANTE_B</code> sur <code>R2-SITE-B</code> (placer les <code>deny</code> avant <code>permit ip any any</code>) — voir <code>configs/site-b/R2-SITE-B.txt</code>.</li>
+      <li>Corriger <code>dns-server</code> sur <code>R2</code> (<code>172.16.20.10</code>) et <code>R3</code> (<code>10.10.20.10</code>) puis faire <code>ipconfig /renew</code> sur les laptops.</li>
+      <li>Retirer <code>Gi0/0.999</code> sur <code>R1-SITE-A</code> et vérifier qu’aucun port <code>Gi0/1</code> ni <code>Fa0/4</code> n’a <code>port-security</code>.</li>
+      <li>Harmoniser tout le Site C sur <code>10.10.x.x</code> (ou documenter explicitement la variante <code>10.0.x.x</code> si conservée).</li>
+      <li>Exporter les 9 configurations en TFTP sous la nomenclature exacte <code>*-CFG</code> (<code>R1-SITE-A-CFG</code>, etc.).</li>
+      <li>Compléter les captures manquantes (labels de ports sur topologie, PC filaire DHCP, <code>show vlan brief</code>, <code>show ip dhcp binding</code>, <code>show ip ssh</code> + clé RSA, ping distant bloqué sur imprimante, ping <code>A ↔ C</code>).</li>
+    </ol>
+  </div>
+
+  <div class="page-break"></div>
+
+  <h2>Annexe A — Captures d’écran examinées (<code>cap-01</code> à <code>cap-31</code>)</h2>
+  <p>Les captures ci-dessous correspondent aux 31 vues extraites de la maquette de travail. Chacune est accompagnée de son constat technique objectif.</p>
+
+  <div class="annexe-grid">
+    <div class="cap-card wide">
+      <img src="../captures/cap-01.png" alt="cap-01" />
+      <div class="cap-label"><strong>cap-01 · Topologie logique globale (Module 6.pkt) :</strong> 3 sites en chaîne, tous voyants verts et liaisons Wi-Fi actives sur les 3 laptops. (Labels de ports à activer pour la version finale).</div>
+    </div>
+
+    <div class="cap-card">
+      <img src="../captures/cap-02.png" alt="cap-02" />
+      <div class="cap-label"><strong>cap-02 · PC ADMIN 2 (Site B) :</strong> IP fixe <code>172.16.10.2/24</code>, passerelle <code>172.16.10.1</code>, DNS <code>172.16.20.10</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-03.png" alt="cap-03" />
+      <div class="cap-label"><strong>cap-03 · PC ADMIN 1 (Site A) :</strong> IP fixe <code>192.168.10.2/24</code>, passerelle <code>192.168.10.1</code>, DNS <code>192.168.20.10</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-04.png" alt="cap-04" />
+      <div class="cap-label"><strong>cap-04 · PC ADMIN 3 (Site C) :</strong> IP <code>10.0.10.2/24</code>, GW <code>10.0.10.1</code>, DNS <code>10.0.20.10</code> (écart <code>10.0</code> vs <code>10.10</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-05.png" alt="cap-05" />
+      <div class="cap-label"><strong>cap-05 · Laptop1 (Site B) :</strong> Bail DHCP <code>172.16.30.21</code>, GW <code>.30.1</code> ; DNS <code>192.168.20.10</code> à corriger en <code>172.16.20.10</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-06.png" alt="cap-06" />
+      <div class="cap-label"><strong>cap-06 · Laptop0 (Site A) :</strong> Bail DHCP <code>192.168.30.21</code>, GW <code>192.168.30.1</code>, DNS <code>192.168.20.10</code>. Conforme.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-07.png" alt="cap-07" />
+      <div class="cap-label"><strong>cap-07 · Laptop2 (Site C) :</strong> Bail DHCP <code>10.0.30.21</code>, GW <code>10.0.30.1</code> ; DNS <code>10.0.60.10</code> à corriger.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-08.png" alt="cap-08" />
+      <div class="cap-label"><strong>cap-08 · SW-ACC-A :</strong> <code>Fa0/1–3,5–7</code> sécurisés (<code>Max 2</code>, <code>Restrict</code>), mais <code>Gig0/1</code> encore en <code>Secure-shutdown</code> dans cette vue.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-09.png" alt="cap-09" />
+      <div class="cap-label"><strong>cap-09 · SW-ACC-C :</strong> Violation <code>port-security</code> et état <code>Secure-shutdown</code> sur <code>Gig0/1</code> (à retirer du trunk).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-10.png" alt="cap-10" />
+      <div class="cap-label"><strong>cap-10 · SW-ACC-B :</strong> <code>Gig0/1</code> affiché avec <code>Port Security: Enabled</code> (<code>Secure-down</code>) à désactiver sur le trunk.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-11.png" alt="cap-11" />
+      <div class="cap-label"><strong>cap-11 · SW-DIST-B :</strong> Trunks <code>Gi0/1</code> et <code>Gi0/2</code> en <code>802.1q</code>, <code>trunking</code>, natif <code>999</code>, VLANs <code>10..999</code>. Conforme.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-12.png" alt="cap-12" />
+      <div class="cap-label"><strong>cap-12 · SW-DIST-A :</strong> Trunks <code>Gi0/1</code> et <code>Gi0/2</code> en <code>802.1q</code>, natif <code>999</code> (log <code>NATIVE_VLAN_MISMATCH</code> antérieur visible).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-13.png" alt="cap-13" />
+      <div class="cap-label"><strong>cap-13 · SW-DIST-C :</strong> Trunks <code>Gi0/1</code> et <code>Gi0/2</code> en <code>802.1q</code>, natif <code>999</code>, VLANs <code>10,20,30,40,60,999</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-14.png" alt="cap-14" />
+      <div class="cap-label"><strong>cap-14 · R2-SITE-B :</strong> Routes connectées et statiques explicites (<code>10.10.x.0</code> et <code>192.168.x.0</code>), zéro route <code>0.0.0.0/0</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-15.png" alt="cap-15" />
+      <div class="cap-label"><strong>cap-15 · R1-SITE-A :</strong> Routes statiques vers B et C ; présence de <code>Gi0/0.999</code> (<code>192.168.99.0/24</code>) à supprimer.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-16.png" alt="cap-16" />
+      <div class="cap-label"><strong>cap-16 · R1-SITE-A :</strong> Confirmation <code>Gateway of last resort is not set</code> et sous-interfaces connectées.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-17.png" alt="cap-17" />
+      <div class="cap-label"><strong>cap-17 · PC ADMIN 2 (SSH) :</strong> Session SSH ouverte avec succès sur <code>R2-SITE-B#</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-18.png" alt="cap-18" />
+      <div class="cap-label"><strong>cap-18 · PC ADMIN 1 (SSH) :</strong> Session SSH ouverte sur <code>R1-SITE-A&gt;</code> et élévation en <code>R1-SITE-A#</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-19.png" alt="cap-19" />
+      <div class="cap-label"><strong>cap-19 · SW-DIST-B :</strong> Déconnexion automatique de la session console après inactivité (<code>con0 is now available</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-20.png" alt="cap-20" />
+      <div class="cap-label"><strong>cap-20 · PC ADMIN 3 (SSH) :</strong> Rejet immédiat de session SSH depuis le Site C (<code>Session Terminated</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-21.png" alt="cap-21" />
+      <div class="cap-label"><strong>cap-21 · R1-SITE-A :</strong> <code>ACL_PRINT_SITE_A</code> affichant <code>4 match(es)</code> sur le trafic local autorisé vers VLAN 40.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-22.png" alt="cap-22" />
+      <div class="cap-label"><strong>cap-22 · PC ADMIN 3 :</strong> Ping local réussi vers l’imprimante <code>10.0.40.10</code> (<code>TTL=127</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-23.png" alt="cap-23" />
+      <div class="cap-label"><strong>cap-23 · PC ADMIN 2 :</strong> Ping local réussi vers l’imprimante <code>172.16.40.10</code> (<code>TTL=127</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-24.png" alt="cap-24" />
+      <div class="cap-label"><strong>cap-24 · PC ADMIN 1 :</strong> Pings locaux réussis vers <code>192.168.20.10</code>, <code>192.168.10.1</code> et <code>192.168.40.10</code>.</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-25.png" alt="cap-25" />
+      <div class="cap-label"><strong>cap-25 · R3-SITE-C :</strong> <code>ACL_IMPRIMANTE_C</code> définie pour <code>10.10.0.0</code> → <code>10.10.40.0</code> (à aligner avec le préfixe réel du Site C).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-26.png" alt="cap-26" />
+      <div class="cap-label"><strong>cap-26 · R2-SITE-B :</strong> <code>ACL_SSH_ADMIN</code> (<code>4 match(es)</code> sur <code>172.16.10.2</code>) et <code>ACL_IMPRIMANTE_B</code> (ordre à corriger : ligne 60 avant 70–80).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-27.png" alt="cap-27" />
+      <div class="cap-label"><strong>cap-27 · Server1 (TFTP B) :</strong> 3 configurations présentes (<code>R2-SITE-B-config</code>, <code>SW-ACC-B-config</code>, <code>SW-DIST-B-config</code> ; renommer en <code>-CFG</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-28.png" alt="cap-28" />
+      <div class="cap-label"><strong>cap-28 · Server0 (TFTP A) :</strong> 3 configurations présentes (<code>R1-SITE-A-config</code>, <code>SW-ACC-A-config</code>, <code>SW-DIST-A-config</code> ; renommer en <code>-CFG</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-29.png" alt="cap-29" />
+      <div class="cap-label"><strong>cap-29 · Laptop1 (Site B) :</strong> Pings réussis vers Site C (<code>10.0.20.10</code>, <code>TTL=126</code>), Site A (<code>192.168.20.10</code>, <code>TTL=126</code>) et Site B (<code>172.16.20.10</code>, <code>TTL=127</code>).</div>
+    </div>
+    <div class="cap-card">
+      <img src="../captures/cap-30.png" alt="cap-30" />
+      <div class="cap-label"><strong>cap-30 · Laptop1 (Site B) :</strong> Validation 4/4 vers <code>10.0.20.10</code> (<code>TTL=126</code>) après résolution ARP initiale.</div>
+    </div>
+    <div class="cap-card wide">
+      <img src="../captures/cap-31.png" alt="cap-31" />
+      <div class="cap-label"><strong>cap-31 · Server2 (TFTP C) :</strong> 3 configurations présentes (<code>R3-SITE-C-config</code>, <code>SW-ACC-C-config</code>, <code>SW-DIST-C-config</code> ; renommer en <code>-CFG</code>).</div>
+    </div>
+  </div>
+
+</div>
+</body>
+</html>
