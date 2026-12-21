@@ -23,3 +23,9 @@ Le rapport technique conserve les écarts observés au lieu de les présenter co
 - nomenclature des sauvegardes TFTP à harmoniser en `*-CFG`.
 
 Ces points doivent être corrigés dans Packet Tracer puis revalidés avant toute revendication « réussi ». Les mesures SSH, VLAN, trunks, Port Security et routage sont à qualifier selon les sorties réelles, pas selon le seul fichier texte.
+
+## Vérification de publication
+
+- Aucun secret réel n'a été placé dans les fichiers `.txt` publiés.
+- Les captures doivent être conservées telles que fournies et ne pas contenir de données sensibles complémentaires.
+- Toute nouvelle capture doit être horodatée et expurgée avant dépôt.

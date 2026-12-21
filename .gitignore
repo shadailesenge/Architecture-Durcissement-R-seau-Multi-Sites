@@ -16,3 +16,7 @@ secrets/
 *.pem
 *.p12
 *.pfx
+captures/raw/
+captures/private/
+evidence/raw/
+evidence/private/
