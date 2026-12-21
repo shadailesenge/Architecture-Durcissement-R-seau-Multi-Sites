@@ -1,10 +1,10 @@
 # Dossier Technique d’Ingénierie Réseau — BXJ Technologies
 
-**Projet :** Technique d’Infrastructure Réseau Multi-Sites (Module 6)  
-**Environnement :** Cisco Packet Tracer · Routeurs Cisco 2911 · Commutateurs Cisco 2960  
-**Topologie WAN :** 3 sites en chaîne (`Site A ↔ Site B ↔ Site C`)  
-**Auteur / Chef de projet :** LESENGE NGANI SHADAI  
-**Date :** Décembre 2026  
+**Projet :** Technique d’Infrastructure Réseau Multi-Sites (Module 6)
+**Environnement :** Cisco Packet Tracer · Routeurs Cisco 2911 · Commutateurs Cisco 2960
+**Topologie WAN :** 3 sites en chaîne (`Site A ↔ Site B ↔ Site C`)
+**Auteur / Chef de projet :** LESENGE NGANI SHADAI
+**Date :** Décembre 2026
 
 ---
 
